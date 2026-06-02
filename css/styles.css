@@ -1,0 +1,362 @@
+/* ============================================================
+   THEME — change colors & fonts here, applies site-wide
+   ============================================================ */
+:root {
+  --gold-btn:    #E1A801;  /* buttons */
+  --bg-main:     #FFF8E2;  /* main page background (cream) */
+  --bg-section:  #FFEEAC;  /* some section backgrounds (light yellow) */
+  --green:       #4F6817;  /* waves / illustrations / footer */
+  --gold-accent: #F4C84D;  /* card + image-blob backgrounds */
+
+  --text-dark:   #2b2615;  /* headings on light bg */
+  --text-body:   #3f3a28;  /* body copy */
+  --card-text:   #4a3f12;  /* text on gold cards */
+  --on-green:    #fdfaee;  /* text on green footer */
+
+  --font-h1: "Playfair Display", serif;
+  --font-h2: "Domine", serif;
+  --font-body: "Nunito Sans", sans-serif;
+
+  --maxw: 1180px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-main);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 { font-family: var(--font-h1); color: var(--text-dark); font-weight: 700; }
+h2, h3 { font-family: var(--font-h2); color: var(--text-dark); }
+p { margin: 0 0 1rem; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-block;
+  background: var(--gold-btn);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  padding: 0.7rem 1.6rem;
+  border-radius: 10px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 10px rgba(79, 104, 23, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(79, 104, 23, 0.28);
+}
+.btn-book-tid { padding: 0.55rem 1.4rem; }
+.btn-lg { font-size: 1.15rem; padding: 0.85rem 2rem; }
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.site-header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+}
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.6rem 1.5rem;
+}
+.logo-placeholder {
+  width: 82px; height: 72px;
+  background: #d9d9d9;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-body);
+  color: #555;
+  flex-shrink: 0;
+}
+.wordmark {
+  font-family: var(--font-h1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+.main-nav {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+.main-nav a:hover,
+.main-nav a.active {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* ============================================================
+   SHARED — photo placeholders & blobs
+   ============================================================ */
+.photo-placeholder {
+  width: 100%; height: 100%;
+  min-height: 260px;
+  background: repeating-linear-gradient(45deg, #cdd3bd, #cdd3bd 14px, #c3cab0 14px, #c3cab0 28px);
+  display: flex; align-items: center; justify-content: center;
+  color: #4a533a;
+  font-weight: 700;
+  text-align: center;
+  padding: 1rem;
+}
+.blob {
+  border-radius: 58% 42% 47% 53% / 55% 47% 53% 45%;
+  overflow: hidden;
+}
+.blob-outline {
+  box-shadow: 0 0 0 8px var(--gold-accent);
+}
+
+/* full-width wave dividers */
+.wave {
+  position: absolute;
+  left: 0; width: 100%;
+  display: block;
+  pointer-events: none;
+}
+.wave-top-green { top: -1px; height: 90px; }
+.wave-bottom-green { bottom: -1px; height: 100px; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  background: var(--bg-main);
+  min-height: 640px;
+  overflow: hidden;
+}
+.hero-media {
+  position: absolute;
+  top: 0; right: 0;
+  width: 56%; height: 100%;
+}
+.hero-media .photo-placeholder { height: 100%; }
+.hero-curve {
+  position: absolute;
+  top: 0; right: 0;
+  width: 62%; height: 100%;
+  z-index: 2;
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 11rem 1.5rem 4rem;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  margin: 0 0 1.4rem;
+  max-width: 9ch;
+}
+.hero-content p { max-width: 40ch; }
+.hero-content .btn { margin-top: 1rem; }
+
+/* ============================================================
+   FEATURE CARDS
+   ============================================================ */
+.features {
+  background: var(--bg-main);
+  padding: 1rem 1.5rem 4.5rem;
+}
+.features-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.feature-card {
+  background: var(--gold-accent);
+  border-radius: 14px;
+  padding: 2rem 1.8rem 2.2rem;
+  text-align: center;
+  color: var(--card-text);
+  box-shadow: 0 6px 18px rgba(79, 104, 23, 0.12);
+}
+.feature-icon { color: var(--card-text); height: 70px; margin-bottom: 0.5rem; }
+.feature-icon svg { height: 64px; width: 64px; }
+.feature-card h2 { font-size: 1.45rem; margin: 0.2rem 0 0.9rem; color: var(--card-text); }
+.feature-card p { font-size: 0.94rem; font-weight: 600; margin: 0; }
+
+/* ============================================================
+   MØD PSYKOLOGEN
+   ============================================================ */
+.about {
+  position: relative;
+  background: var(--bg-section);
+  padding: 7rem 1.5rem;
+}
+.about-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.about-text h1 { font-size: 2.4rem; margin: 0 0 1.5rem; }
+.about-text p { max-width: 46ch; }
+.about-text .btn { margin-top: 0.5rem; }
+.about-photo { display: flex; justify-content: center; }
+.about-photo .photo-placeholder { width: 380px; height: 360px; min-height: 0; }
+
+/* ============================================================
+   BEHANDLINGSFORLØB
+   ============================================================ */
+.process {
+  position: relative;
+  background: var(--bg-main);
+  padding: 8rem 1.5rem;
+}
+.process-inner { max-width: var(--maxw); margin: 0 auto; text-align: center; }
+.section-title { font-size: 2.6rem; margin: 0 0 3rem; }
+.steps {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.step-card {
+  flex: 1 1 260px;
+  max-width: 300px;
+  background: var(--bg-section);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem 1.6rem;
+  text-align: left;
+  box-shadow: 0 5px 14px rgba(79, 104, 23, 0.1);
+}
+.step-head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.7rem; }
+.step-num {
+  flex-shrink: 0;
+  width: 34px; height: 34px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-h2);
+  font-weight: 700;
+}
+.step-card h2 { font-size: 1.15rem; margin: 0; }
+.step-card p { font-size: 0.86rem; margin: 0; }
+.step-arrow { display: flex; align-items: center; }
+.step-arrow svg { width: 52px; }
+.process-inner .btn { margin-top: 2.5rem; }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials {
+  position: relative;
+  background: var(--bg-section);
+  padding: 7rem 1.5rem 5rem;
+}
+.testimonials-inner { max-width: var(--maxw); margin: 0 auto; text-align: center; }
+.testimonials .section-title { margin-bottom: 2.5rem; }
+.testimonial-row {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+.testimonial-card {
+  flex: 0 1 260px;
+  background: var(--gold-accent);
+  border-radius: 48% 52% 55% 45% / 60% 58% 42% 40%;
+  padding: 2.4rem 2rem 2.6rem;
+  text-align: center;
+  color: #fff;
+}
+.testimonial-avatar {
+  width: 56px; height: 56px;
+  background: #7d7468;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+}
+.testimonial-card h3 { color: #fff; font-size: 1rem; margin: 0 0 0.4rem; letter-spacing: 0.05em; }
+.testimonial-card p { font-size: 0.85rem; margin: 0 0 0.8rem; }
+.testimonial-dots { display: flex; gap: 6px; justify-content: center; }
+.testimonial-dots span { width: 9px; height: 9px; border-radius: 50%; background: #cfe0c2; }
+
+/* ============================================================
+   CTA / SNAK
+   ============================================================ */
+.cta {
+  position: relative;
+  background: var(--bg-main);
+  padding: 9rem 1.5rem;
+}
+.cta-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.cta-text { order: 1; }
+.cta-text p { max-width: 44ch; }
+.cta-text .btn { margin-top: 1rem; }
+.cta-media { order: 2; position: relative; }
+.cta-title { font-size: 2.2rem; margin: 0 0 1.5rem; text-align: right; }
+.cta-media .photo-placeholder { width: 100%; height: 320px; min-height: 0; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  position: relative;
+  background: var(--green);
+  color: var(--on-green);
+  padding: 8rem 1.5rem 1rem;
+}
+.footer-wave { position: absolute; top: -1px; left: 0; width: 100%; height: 120px; }
+.footer-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.footer-line { margin: 0 0 1.2rem; font-size: 1.25rem; }
+.footer-col-right { display: flex; flex-direction: column; gap: 1.2rem; justify-content: flex-end; padding-bottom: 2.4rem; }
+.footer-link { color: var(--on-green); text-decoration: none; font-size: 1.35rem; }
+.footer-link:hover { text-decoration: underline; }
+.footer-copy { text-align: center; margin: 1.5rem 0 0; font-size: 1.15rem; }
+
+/* light, free responsive safety net (full mobile pass comes later) */
+@media (max-width: 860px) {
+  .features-inner { grid-template-columns: 1fr; }
+  .about-inner, .cta-inner { grid-template-columns: 1fr; }
+  .hero-media, .hero-curve { width: 100%; opacity: 0.25; }
+  .cta-title { text-align: left; }
+}
