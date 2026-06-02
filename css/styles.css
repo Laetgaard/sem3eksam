@@ -226,7 +226,7 @@ p { margin: 0 0 1rem; }
 .about-text p { max-width: 46ch; }
 .about-text .btn { margin-top: 0.5rem; }
 .about-photo { display: flex; justify-content: center; }
-.about-photo .photo-placeholder { width: 380px; height: 360px; min-height: 0; }
+.about-photo .photo-placeholder { width: 360px; height: 360px; min-height: 0; border-radius: 50%; }
 
 /* ============================================================
    BEHANDLINGSFORLØB
@@ -290,7 +290,7 @@ p { margin: 0 0 1rem; }
 .testimonial-card {
   flex: 0 1 260px;
   background: var(--gold-accent);
-  border-radius: 48% 52% 55% 45% / 60% 58% 42% 40%;
+  border-radius: 44% 56% 50% 50% / 60% 60% 40% 40%;
   padding: 2.4rem 2rem 2.6rem;
   text-align: center;
   color: #fff;
